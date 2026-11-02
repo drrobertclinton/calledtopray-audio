@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Coressence Life Check-Up</title>
+<meta name="description" content="Sixteen questions from The Coressence Lifestyle by Robert Clinton, MD. See where you stand across movement, nutrition, sleep, your numbers, mind and spirit, relationships and money, and where to start.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1f3a;
+  --navy-2:#081830;
+  --navy-3:#050f20;
+  --card:#0f2645;
+  --card-2:#12304f;
+  --line:rgba(244,239,228,.12);
+  --line-2:rgba(244,239,228,.22);
+  --teal:#2ec4b6;
+  --teal-soft:rgba(46,196,182,.14);
+  --teal-deep:#1d9a8f;
+  --ink:#f4efe4;
+  --ink-2:#cfc8ba;
+  --ink-3:#a39d92;
+  --amber:#e8b26a;
+  --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans:"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius:18px;
+  --ease:cubic-bezier(.22,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(46,196,182,.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(46,196,182,.06), transparent 60%),
+    linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 45%, var(--navy-3) 100%);
+  background-color:var(--navy-3);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:var(--teal)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Header */
+.masthead{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.masthead-inner{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:22px 16px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
+.brand img{height:54px;width:auto;display:block}
+.masthead .byline{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);text-align:right}
+.waves{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+.waves path{fill:none;stroke-linecap:round}
+@media (max-width:560px){
+  .brand img{height:44px}
+  .masthead .byline{display:none}
+}
+
+/* Layout */
+main{max-width:1080px;margin:0 auto;padding:0 16px}
+.screen{display:none;animation:rise .55s var(--ease) both}
+.screen.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .screen,.q-wrap{animation:none!important}
+  *{transition:none!important}
+}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.005em;margin:0}
+h1{font-size:clamp(40px,8vw,72px);line-height:1.02}
+h2{font-size:clamp(28px,5vw,40px);line-height:1.12}
+h3{font-size:24px;line-height:1.2}
+p{margin:0 0 1em}
+
+.btn{
+  appearance:none;border:0;cursor:pointer;font:inherit;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:52px;padding:14px 26px;border-radius:999px;text-decoration:none;
+  transition:transform .2s var(--ease), background .2s, box-shadow .2s, color .2s;
+}
+.btn-primary{background:var(--teal);color:#062421;box-shadow:0 10px 30px -12px rgba(46,196,182,.7)}
+.btn-primary:hover{background:#45d3c6;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line-2)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+.btn .arrow{transition:transform .2s var(--ease)}
+.btn:hover .arrow{transform:translateX(3px)}
+
+/* Intro */
+.intro{display:grid;grid-template-columns:1fr;gap:40px;padding:56px 0 64px;align-items:center}
+@media (min-width:900px){.intro{grid-template-columns:1.25fr .75fr;padding:96px 0 96px}}
+.intro h1 em{font-style:italic;color:var(--teal);font-weight:500}
+.intro .lede{font-size:19px;color:var(--ink-2);max-width:36em;margin-top:22px}
+.intro .meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin:26px 0 34px;color:var(--ink-3);font-size:14px}
+.intro .meta span{display:inline-flex;align-items:center;gap:8px}
+.intro .meta span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.intro .fine{font-size:13px;color:var(--ink-3);margin-top:18px}
+.areas-preview ul{list-style:none;margin:0;padding:0}
+.areas-preview{margin:0;padding:26px 26px 18px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01))}
+.areas-preview .eyebrow{display:block;margin-bottom:12px}
+.areas-preview li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.areas-preview li:first-of-type{border-top:0}
+.areas-preview li b{font-family:var(--serif);font-size:21px;font-weight:600}
+.areas-preview li small{color:var(--ink-3);white-space:nowrap;font-size:13px;padding-top:4px}
+.quote{font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.4;color:var(--ink-2);margin:22px 0 0;padding-left:16px;border-left:2px solid var(--teal)}
+.quote cite{display:block;font-family:var(--sans);font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-top:8px}
+
+/* Quiz */
+.quiz{max-width:720px;margin:0 auto;padding:36px 0 72px}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.back{appearance:none;background:none;border:0;color:var(--ink-2);font:inherit;font-size:15px;cursor:pointer;padding:8px 4px;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.back:hover{color:var(--teal)}
+.back[disabled]{visibility:hidden}
+.count{font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.progress{height:4px;background:rgba(244,239,228,.1);border-radius:99px;overflow:hidden}
+.progress > div{height:100%;width:0;background:linear-gradient(90deg,var(--teal-deep),var(--teal));border-radius:99px;transition:width .5s var(--ease)}
+.q-wrap{padding-top:40px;animation:rise .45s var(--ease) both}
+.q-wrap.out{animation:fade-out .2s ease forwards}
+@keyframes fade-out{to{opacity:0;transform:translateY(-8px)}}
+.q-area{margin-bottom:14px}
+.q-text{font-size:clamp(26px,5.2vw,36px);line-height:1.18;outline:none}
+.q-help{color:var(--ink-3);font-size:15px;margin:14px 0 0}
+.options{display:grid;gap:12px;margin-top:30px}
+.option{
+  appearance:none;width:100%;text-align:left;cursor:pointer;font:inherit;color:var(--ink);
+  display:flex;align-items:center;gap:16px;min-height:62px;padding:16px 18px;
+  background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;
+  transition:border-color .2s, background .2s, transform .15s var(--ease);
+}
+.option:hover{border-color:rgba(46,196,182,.55);background:rgba(46,196,182,.06)}
+.option:active{transform:scale(.995)}
+.option .key{flex:none;width:30px;height:30px;border-radius:9px;border:1px solid var(--line-2);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--ink-3);transition:all .2s}
+.option .label{font-size:16.5px;line-height:1.4}
+.option[aria-checked="true"]{border-color:var(--teal);background:var(--teal-soft)}
+.option[aria-checked="true"] .key{background:var(--teal);border-color:var(--teal);color:#062421}
+.kbd-hint{margin-top:22px;font-size:13px;color:var(--ink-3)}
+@media (hover:none){.kbd-hint{display:none}}
+
+/* Email ask (teaser) */
+.gate{max-width:640px;margin:48px auto 0;padding:32px 24px;border-radius:22px;border:1px solid rgba(46,196,182,.4);
+  background:radial-gradient(500px 240px at 100% 0%, rgba(46,196,182,.14), transparent 60%),linear-gradient(180deg,#10294a,#0b1f3a);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+@media (min-width:760px){.gate{padding:40px 44px}}
+.gate h3{font-size:clamp(26px,4.4vw,32px);margin:10px 0 8px}
+.gate p.sub{color:var(--ink-2);margin:0 0 22px}
+.gate .fields{display:grid;gap:14px}
+@media (min-width:560px){.gate .fields{grid-template-columns:.8fr 1.2fr}}
+.gate label{display:block;font-weight:600;font-size:14px;margin-bottom:8px;color:var(--ink-2)}
+.gate input{
+  width:100%;min-height:52px;padding:12px 16px;border-radius:12px;border:1px solid var(--line-2);
+  background:rgba(5,15,32,.6);color:var(--ink);font:inherit;
+}
+.gate input::placeholder{color:#8a857c}
+.gate input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(46,196,182,.2)}
+.gate input[aria-invalid="true"]{border-color:#ff9c8a}
+.gate .btn{width:100%;margin-top:18px}
+.gate .privacy{font-size:13px;color:var(--ink-3);margin:12px 0 0;text-align:center}
+.gate .err{color:#ffb4a8;font-size:14px;margin:10px 0 0}
+.gate .err:empty{display:none}
+.locked{position:relative;margin-top:8px}
+.locked .blurred{filter:blur(7px);opacity:.55;pointer-events:none;user-select:none}
+.locked .sk{height:12px;border-radius:99px;background:rgba(244,239,228,.22);margin:10px 0}
+.locked .lock-badge{position:absolute;left:50%;top:120px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;
+  padding:12px 18px;border-radius:999px;background:rgba(5,15,32,.85);border:1px solid var(--line-2);font-size:14px;font-weight:600;white-space:nowrap;z-index:2}
+.unlocked{animation:rise .6s var(--ease) both}
+
+/* Results */
+.results{padding:48px 0 40px}
+.res-head{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;padding-bottom:40px;border-bottom:1px solid var(--line)}
+@media (min-width:860px){.res-head{grid-template-columns:auto 1fr;gap:48px}}
+.ring{position:relative;width:200px;height:200px;margin:0 auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .num b{font-family:var(--serif);font-size:64px;font-weight:600;line-height:1;display:block}
+.ring .num small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin-top:6px}
+.res-head h2{margin:8px 0 12px}
+.res-head p{color:var(--ink-2);max-width:40em}
+.bars{display:grid;gap:12px;margin-top:20px;max-width:560px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:4px 12px;align-items:center;font-size:14px}
+.bar .t{color:var(--ink-2)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.bar .track{grid-column:1 / -1;height:6px;border-radius:99px;background:rgba(244,239,228,.1);overflow:hidden}
+.bar .fill{height:100%;width:0;border-radius:99px;background:var(--teal);transition:width 1s var(--ease)}
+.bar.weak .fill{background:var(--amber)}
+.bar.weak .t::after{content:"Where to start";margin-left:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);font-weight:600}
+
+.flag{margin:32px 0 0;padding:18px 20px;border-radius:14px;border:1px solid rgba(232,178,106,.45);background:rgba(232,178,106,.08);color:var(--ink)}
+.flag strong{color:var(--amber)}
+.flag p{margin:.4em 0 0;color:var(--ink-2)}
+
+.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:56px 0 22px;flex-wrap:wrap}
+.section-title p{color:var(--ink-3);margin:0;font-size:15px}
+.start-grid{display:grid;gap:18px}
+@media (min-width:860px){.start-grid{grid-template-columns:1fr 1fr}}
+.area-grid{display:grid;gap:18px}
+@media (min-width:860px){.area-grid{grid-template-columns:1fr 1fr}}
+.area{position:relative;padding:26px 24px 24px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015))}
+.area.start{border-color:rgba(232,178,106,.5);background:linear-gradient(180deg,rgba(232,178,106,.09),rgba(255,255,255,.015))}
+.area .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#2b1b05;background:var(--amber);border-radius:99px;padding:4px 10px;margin-bottom:12px}
+.area-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.area h3{font-size:26px}
+.area .chap{font-size:13px;color:var(--ink-3);margin-top:4px}
+.area .score{font-family:var(--serif);font-size:40px;font-weight:600;line-height:1;color:var(--teal);white-space:nowrap}
+.area.start .score{color:var(--amber)}
+.area .score small{font-family:var(--sans);font-size:13px;color:var(--ink-3);font-weight:500}
+.area .mini{height:4px;border-radius:99px;background:rgba(244,239,228,.1);margin:16px 0 18px;overflow:hidden}
+.area .mini div{height:100%;background:currentColor;border-radius:99px}
+.area .guide{color:var(--ink);margin:0}
+.area .guide .ch{color:var(--teal);font-weight:600}
+.area.start .guide .ch{color:var(--amber)}
+.area blockquote{margin:18px 0 0;padding:14px 0 0 0;border-top:1px dashed var(--line);font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.45;color:var(--ink-2)}
+.area blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-top:6px}
+
+/* Offers */
+.offers{margin-top:72px;padding-top:56px;border-top:1px solid var(--line)}
+.offers-head{text-align:center;max-width:620px;margin:0 auto 36px}
+.offers-head p{color:var(--ink-2);margin-top:12px}
+.offer-book{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;padding:28px;border-radius:24px;border:1px solid rgba(46,196,182,.35);background:
+  radial-gradient(600px 300px at 100% 0%, rgba(46,196,182,.14), transparent 60%),
+  linear-gradient(180deg,#10294a,#0b1f3a)}
+@media (min-width:760px){.offer-book{grid-template-columns:240px 1fr;gap:44px;padding:40px}}
+.offer-book .cover{width:200px;margin:0 auto;border-radius:6px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06);transform:rotate(-1.5deg)}
+@media (min-width:760px){.offer-book .cover{width:240px}}
+.offer-book .cover img{display:block;width:100%;height:auto}
+.offer-step{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.offer-book h3{font-size:clamp(30px,4.6vw,40px);margin:8px 0 6px}
+.offer-book .subt{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--ink-2);margin-bottom:14px}
+.price{font-family:var(--serif);font-size:34px;font-weight:600;margin:6px 0 18px}
+.price small{font-family:var(--sans);font-size:14px;color:var(--ink-3);font-weight:500;margin-left:6px}
+.offer-row{display:grid;gap:18px;margin-top:18px}
+@media (min-width:760px){.offer-row{grid-template-columns:1fr 1fr}}
+.offer{display:flex;flex-direction:column;padding:28px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.offer h3{font-size:28px;margin:8px 0 10px}
+.offer p{color:var(--ink-2)}
+.offer .price{font-size:28px;margin:0 0 18px}
+.offer .btn{margin-top:auto;align-self:flex-start}
+.retake{text-align:center;margin:48px 0 0}
+
+footer{border-top:1px solid var(--line);margin-top:72px}
+.foot{max-width:1080px;margin:0 auto;padding:28px 16px 40px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--ink-3)}
+.foot p{margin:0}
+@media (min-width:760px){.foot{flex-direction:row;justify-content:space-between;gap:28px}.foot p:first-child{max-width:40em}}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <svg class="waves" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="wg" x1="0" x2="1">
+        <stop offset="0" stop-color="#2ec4b6" stop-opacity="0"/>
+        <stop offset=".35" stop-color="#2ec4b6" stop-opacity=".55"/>
+        <stop offset=".8" stop-color="#2ec4b6" stop-opacity=".25"/>
+        <stop offset="1" stop-color="#2ec4b6" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 78 C 180 40, 360 40, 540 70 S 900 108, 1080 74 S 1320 38, 1440 58" stroke="url(#wg)" stroke-width="1.5"/>
+    <path d="M0 92 C 200 58, 380 58, 560 86 S 920 120, 1100 88 S 1330 54, 1440 72" stroke="url(#wg)" stroke-width="1" opacity=".7"/>
+    <path d="M0 106 C 220 76, 400 76, 580 100 S 940 130, 1120 102 S 1340 70, 1440 86" stroke="url(#wg)" stroke-width=".8" opacity=".45"/>
+  </svg>
+  <div class="masthead-inner">
+    <a class="brand" href="#" id="homeLink" aria-label="Coressence Life Series, start over">
+      <img src="/img/checkup/coressence-logo-light.png" alt="Coressence Life Series" width="120" height="42">
+    </a>
+    <div class="byline">Robert Clinton, MD</div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Intro -->
+  <section class="screen active" id="screen-intro" aria-labelledby="intro-title">
+    <div class="intro">
+      <div>
+        <div class="eyebrow">Based on the book The Coressence Lifestyle</div>
+        <h1 id="intro-title" style="margin-top:14px">The Coressence<br><em>Life Check-Up</em></h1>
+        <p class="lede">Sixteen honest questions about how you move, eat, sleep, measure, pray, connect and spend. You'll get a score for each area, specific next steps drawn from the book, and the two places I'd have you start.</p>
+        <div class="meta"><span>16 questions</span><span>About 4 minutes</span><span>Free</span></div>
+        <button class="btn btn-primary" id="startBtn" type="button">Begin the check-up <span class="arrow" aria-hidden="true">&rarr;</span></button>
+        <p class="fine">General education, not medical advice.</p>
+      </div>
+      <aside>
+        <div class="areas-preview"><span class="eyebrow" id="areas-lbl">Six areas</span>
+        <ul aria-labelledby="areas-lbl">
+          <li><b>Movement and Strength</b><small>Ch. 5 to 8</small></li>
+          <li><b>Protein and Nutrition</b><small>Ch. 12, 13</small></li>
+          <li><b>Sleep and Recovery</b><small>Ch. 17 to 19</small></li>
+          <li><b>Heart and Metabolic Numbers</b><small>Ch. 2, 3</small></li>
+          <li><b>Mind and Spirit</b><small>Ch. 27, 28</small></li>
+          <li><b>Relationships and Finances</b><small>Ch. 29, 30</small></li>
+        </ul></div>
+        <p class="quote">"Measure before you change anything, and repeat the same measurements every 90 days."<cite>Chapter 2</cite></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section class="screen" id="screen-quiz" aria-label="Check-up questions">
+    <div class="quiz">
+      <div class="quiz-top">
+        <button class="back" id="backBtn" type="button"><span aria-hidden="true">&larr;</span> Back</button>
+        <div class="count" id="count" aria-live="polite"></div>
+      </div>
+      <div class="progress" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" id="progress"><div id="progressFill"></div></div>
+      <div id="qMount"></div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="screen" id="screen-results" aria-labelledby="res-title">
+    <div class="results"><div id="resultsHead"></div><div id="resultsBody"></div></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <p>General education, not medical advice. If you have symptoms or a medical condition, talk with your own clinician.</p>
+    <p>&copy; 2026 Vilasi, Inc. &middot; Robert Clinton, MD</p>
+  </div>
+</footer>
+
+<script>
+/* Links and form endpoint: swap these in when ready. */
+const BOOK_URL = "https://beacons.ai/peakwithdrclinton";
+const COURSE_URL = "/programs/";
+const WEBINAR_URL = "/programs/";
+const FORM_ENDPOINT = "https://app.votel.ai/api/forms/public/64710839-dc5a-471d-9463-f8ad3f9c7d4d/submit";
+
+/* Book quotes used on result cards (verbatim from each chapter's Key Takeaways). */
+const QUOTES = {
+  2:  "Measure before you change anything, and repeat the same measurements every 90 days.",
+  3:  "Reference ranges describe the population, not ideal health; trends over years tell you more than single values.",
+  5:  "The full guideline takes about four hours a week. Schedule it like appointments.",
+  6:  "Resistance training improves strength, muscle, function and metabolic health at every adult age.",
+  8:  "Build most of your cardio on easy, conversational zone 2 work, and add one or two interval sessions a week to raise your ceiling.",
+  12: "Fill half the plate with vegetables and fruit, a quarter or more with protein, and a quarter with smart carbohydrates, plus olive oil, nuts or seeds.",
+  13: "Spread protein as 25 to 40 grams per meal; most people need more at breakfast and lunch.",
+  17: "Adults need seven or more hours of actual sleep regularly; six or fewer is inadequate.",
+  18: "Obstructive sleep apnea is common and mostly undiagnosed; lean people can have it because of jaw, airway or nasal anatomy.",
+  19: "Take at least one full rest day a week and a lighter deload week every 6 to 8 weeks of hard training.",
+  27: "Chronic stress and loneliness harm the brain; prayer, meditation on Scripture and real connection help.",
+  28: "A daily rhythm of Scripture and prayer, especially morning and evening, anchors the day and helps with anxiety and sleep.",
+  29: "Strong social relationships are associated with about 50% greater likelihood of survival; lacking connection carries risk comparable to smoking up to 15 cigarettes a day.",
+  30: "Financial strain affects sleep, mood, marriage, eating and access to medical care; managing money is part of managing health."
+};
+
+const AREAS = [
+  {id:"move",  name:"Movement and Strength",      chapters:"Chapters 5 to 8",
+   strong:"You're meeting the book's movement standard: the cardio floor, two or more strength days and solid balance.", strongCh:8},
+  {id:"fuel",  name:"Protein and Nutrition",      chapters:"Chapters 12 and 13",
+   strong:"You're eating the Coressence way: protein at every meal and mostly recognizable, Mediterranean-style food.", strongCh:12},
+  {id:"sleep", name:"Sleep and Recovery",         chapters:"Chapters 17 to 19",
+   strong:"Seven or more hours, no warning signs and a protected rest day is exactly the foundation the book asks for.", strongCh:17},
+  {id:"nums",  name:"Heart and Metabolic Numbers", chapters:"Chapters 2 and 3",
+   strong:"You know your numbers and they look good; keep repeating the same measurements every 90 days and see your doctor yearly.", strongCh:2},
+  {id:"mind",  name:"Mind and Spirit",            chapters:"Chapters 27 and 28",
+   strong:"A daily rhythm of Scripture and prayer and a steady mood are worth protecting; keep the morning and evening rhythm.", strongCh:28},
+  {id:"life",  name:"Relationships and Finances", chapters:"Chapters 29 and 30",
+   strong:"Real connection, regular community and money set aside for emergencies take a great deal of strain off your health.", strongCh:29}
+];
+
+/* Each option: label, points (0 to 3), tip (from the book), ch (chapter for that tip), optional flag. */
+const QUESTIONS = [
+  {area:"move", q:"In a typical week, how many minutes of purposeful cardio do you get?",
+   help:"Brisk walking, cycling, swimming, anything where you can talk but not sing.",
+   opts:[
+    {l:"Less than 60 minutes", p:0, ch:5, t:"The adult floor is 150 to 300 minutes of moderate cardio a week (or 75 to 150 vigorous), and ten minutes three times a day adds up to the same 30 minutes, so start with short brisk walks."},
+    {l:"60 to 149 minutes", p:1, ch:5, t:"Build toward the 150-minute floor by adding about 10% more time each week, and use the talk test: moderate means you can talk but not sing."},
+    {l:"150 to 300 minutes", p:2, ch:8, t:"Your cardio meets the guideline; keep most of it easy and conversational, and after four consistent weeks add one interval session of 10 rounds of 30 seconds hard and 30 seconds easy."},
+    {l:"More than 300 minutes", p:3, ch:8, t:"Keep most of your cardio easy, with one or two interval sessions a week to raise your ceiling."}
+   ]},
+  {area:"move", q:"How many days a week do you strength train?",
+   help:"Weights, machines, resistance bands or body-weight work like push-ups and squats.",
+   opts:[
+    {l:"None right now", p:0, ch:6, t:"Start with full-body strength sessions two days a week, and book one to three sessions with a qualified trainer or physical therapist to check your form on squats, hinges, presses and rows."},
+    {l:"One day", p:1, ch:6, t:"Add a second full-body day so each major muscle group is trained at least twice a week, and progress by adding reps, then weight, then sets."},
+    {l:"Two days", p:2, ch:6, t:"Two strength days is the minimum; keep a training log, stop most sets with 1 to 3 reps in reserve, and progress by adding reps, then weight, then sets."},
+    {l:"Three or more days", p:3, ch:6, t:"Full-body sessions two or three times a week are ideal for most adults; build toward 10 or more hard sets per muscle group per week if muscle size is a goal."}
+   ]},
+  {area:"move", q:"Can you stand on one leg for 10 seconds?",
+   help:"Near a counter for safety: the front of one foot against the back of your standing calf, arms at your sides, eyes straight ahead.",
+   opts:[
+    {l:"Yes, easily, on either foot", p:3, ch:2, t:"Recheck the one-leg stand and the 30-second chair stand every 90 days so you catch any slide early."},
+    {l:"Yes, but only just", p:2, ch:5, t:"Add five minutes of balance practice three days a week near a counter: one-leg stands, heel-to-toe walking and standing from a chair without your hands."},
+    {l:"No", p:0, ch:5, t:"A failed one-leg stand points to balance training, five minutes at least three days a week near a counter; exercise programs reduce falls by about a quarter."},
+    {l:"I haven't tried it", p:1, ch:2, t:"Try the one-leg stand this week near a counter, with three attempts on either foot; it's one of the simple tests linked to long-term health."}
+   ]},
+  {area:"fuel", q:"How many of your meals include a real protein portion?",
+   help:"About 25 to 40 grams, from foods like eggs, Greek yogurt, cottage cheese, fish, poultry or meat.",
+   opts:[
+    {l:"Rarely any of them", p:0, ch:13, t:"The Coressence range is 1.2 to 1.6 grams per kilogram of goal body weight a day, roughly 80 to 120 grams for most adults, so build every meal around 25 to 40 grams, starting with breakfast."},
+    {l:"One meal a day, usually dinner", p:1, ch:13, t:"Most people need more protein at breakfast and lunch; rebuild breakfast to include at least 25 grams and keep quick options on hand like Greek yogurt, cottage cheese, eggs or canned fish."},
+    {l:"Two meals a day", p:2, ch:13, t:"Spread protein as 25 to 40 grams per meal, and log three typical days to compare your total with your 1.2 to 1.6 g/kg target."},
+    {l:"Every meal", p:3, ch:13, t:"Move toward 1.6 g/kg if you strength train, are losing weight or on a GLP-1, are 65 or older, or train hard."}
+   ]},
+  {area:"fuel", q:"How much of what you eat is recognizable, whole food?",
+   help:"Vegetables, fruit, beans and lentils, whole grains, fish, olive oil, nuts and seeds.",
+   opts:[
+    {l:"Not much. A lot of it is packaged or fast food", p:0, ch:12, t:"Ultra-processed foods make overeating easy; replace one daily ultra-processed snack, drink or breakfast item with a whole-food option, and fill half your plate with vegetables and fruit."},
+    {l:"About half", p:1, ch:12, t:"Use the Coressence plate: half vegetables and fruit, a quarter or more protein, a quarter smart carbohydrates, plus olive oil, nuts or seeds."},
+    {l:"Most of it, but I rarely eat beans or lentils", p:2, ch:12, t:"Add one serving of beans, lentils or chickpeas most days to reach about 25 to 38 grams of fiber a day, increasing over two to three weeks and drinking more water."},
+    {l:"Nearly all of it, with beans and vegetables most days", p:3, ch:12, t:"Eating that way is Mediterranean at its core, the pattern with the strongest evidence for heart health; keep alcohol low, since less is better."}
+   ]},
+  {area:"sleep", q:"On most nights, how much actual sleep do you get?",
+   help:"Time asleep, not time in bed.",
+   opts:[
+    {l:"6 hours or less", p:0, ch:17, t:"Adults need seven or more hours of actual sleep regularly, and six or fewer is inadequate; start with a fixed wake time every day of the week and 10 to 30 minutes of outdoor light within an hour of waking."},
+    {l:"Between 6 and 7 hours", p:1, ch:17, t:"Protect seven or more hours with a consistent wake time, a dark, cool, quiet bedroom and a caffeine cutoff at least six hours before bed."},
+    {l:"7 hours or more, and I wake up rested", p:3, ch:17, t:"Keep the foundation in place: a consistent wake time, morning light and a caffeine cutoff at least six hours before bed."},
+    {l:"7 hours or more, but I still wake up tired", p:1, ch:17, t:"Enough hours that don't refresh you deserve a look; daytime sleepiness, snoring and restless legs need medical evaluation."}
+   ]},
+  {area:"sleep", q:"Do you snore loudly, has anyone seen you stop breathing in your sleep, or do you often feel sleepy during the day?",
+   help:"These are the warning signs for sleep apnea, which can affect lean people too.",
+   opts:[
+    {l:"None of these", p:3, ch:18, t:"Sleep apnea can affect lean people too, so recheck if a bed partner ever notices snoring or pauses."},
+    {l:"I snore, but no pauses and I'm not sleepy", p:2, ch:18, t:"Ask your bed partner whether you stop breathing and complete the STOP-Bang questions; a score of 3 or more means asking your doctor for a sleep study, whatever your weight."},
+    {l:"Yes, one or more of these", p:0, ch:18, flag:"apnea", t:"Ask your doctor for a sleep study, whatever your weight, since untreated sleep apnea raises blood pressure and affects blood sugar, weight, mood, thinking and crash risk."},
+    {l:"I already use CPAP or another treatment", p:2, ch:18, t:"Keep using it, and if CPAP is hard to tolerate, contact your sleep provider about mask fitting, humidity or pressure changes."}
+   ]},
+  {area:"sleep", q:"Do you take at least one full day a week off from hard training and work?",
+   help:"",
+   opts:[
+    {l:"Yes, every week, and I protect it", p:3, ch:19, t:"Keep that rest day, and if you train hard, add a lighter deload week every 6 to 8 weeks."},
+    {l:"Most weeks", p:2, ch:19, t:"Put one full rest day on your weekly calendar and protect it; I recommend making it your Sabbath."},
+    {l:"Rarely. I keep going", p:0, ch:19, t:"Sleep, nutrition, hydration and sensible programming do most of the work of recovery, but you also need at least one full rest day a week; a Sabbath afternoon is a fine place to start."}
+   ]},
+  {area:"nums", q:"What is your blood pressure, from an upper-arm cuff averaged over several readings?",
+   help:"Use the top and bottom numbers together. Wrist and finger devices are less reliable.",
+   opts:[
+    {l:"Under 120/80", p:3, ch:2, t:"Under 120/80 is normal; recheck with a seven-day series of morning and evening home readings at each 90-day review."},
+    {l:"120 to 129 on top, under 80 on the bottom", p:2, ch:2, t:"Your blood pressure is in the elevated range; keep tracking with a validated upper-arm cuff, because a home average of 130/80 or higher points to a doctor visit."},
+    {l:"130/80 or higher", p:0, ch:2, flag:"bp", t:"A home average of 130/80 or higher points to a doctor visit and to cardio, weight, sodium and sleep work, so take your log with you."},
+    {l:"I don't know", p:1, ch:2, t:"Everyone should know their numbers; get a validated upper-arm cuff, take readings morning and evening for seven days, and average them."}
+   ]},
+  {area:"nums", q:"Measured at the top of your hip bones, how does your waist compare with your height?",
+   help:"Example: at 5'10\" (70 inches), half your height is 35 inches.",
+   opts:[
+    {l:"Less than half my height", p:3, ch:2, t:"Your waist is one of the best numbers to watch, so keep measuring it every 90 days."},
+    {l:"Half my height, up to about 0.6", p:1, ch:2, t:"A waist-to-height ratio of 0.5 to 0.59 means increased risk; aim for a waist less than half your height, which points to steady body fat reduction."},
+    {l:"0.6 of my height or more", p:0, ch:2, t:"A waist-to-height ratio of 0.6 or more is high risk and points to body fat reduction, so bring this number to your doctor."},
+    {l:"I've never measured", p:1, ch:2, t:"Measure this week with the tape snug at the top of your hip bones at the end of a normal breath out, twice, and average; then aim for less than half your height."}
+   ]},
+  {area:"nums", q:"When did you last go over bloodwork with your doctor and check that your screenings are current?",
+   help:"Cholesterol, blood sugar (A1c), and age-based screenings like colorectal screening, which starts at 45.",
+   opts:[
+    {l:"Within the past year, and I know my numbers", p:3, ch:3, t:"Ask whether ApoB has been checked with your lipids and whether you've had Lp(a) tested once in your life."},
+    {l:"Within the past year, but I couldn't tell you the numbers", p:2, ch:3, t:"Pull your last three years of results from your patient portal and note the trends, since trends over years tell you more than single values."},
+    {l:"One to three years ago", p:1, ch:3, t:"Book a visit and ask for ApoB, a one-time Lp(a), an A1c and a FIB-4, and check which of your screenings are overdue."},
+    {l:"More than three years ago, or I'm not sure", p:0, ch:3, t:"Schedule a visit with your primary care physician and ask for ApoB, a one-time Lp(a), an A1c and a FIB-4, and book anything overdue before you leave."}
+   ]},
+  {area:"mind", q:"How often do you spend unhurried time in Scripture and prayer?",
+   help:"",
+   opts:[
+    {l:"Daily", p:3, ch:28, t:"Keep the morning and evening rhythm, and try Christian meditation: take one verse, such as Psalm 23, and turn it over slowly."},
+    {l:"A few times a week", p:2, ch:28, t:"Set a daily 10-minute appointment for Scripture and prayer before you check your phone."},
+    {l:"Now and then", p:1, ch:28, t:"Set a daily 10-minute appointment for Scripture and prayer before you check your phone, and end each day by writing three specific things you're thankful for."},
+    {l:"Rarely or never", p:0, ch:28, t:"Start small with ten minutes of Scripture and prayer before you check your phone; a daily rhythm anchors the day and helps with anxiety and sleep."}
+   ]},
+  {area:"mind", q:"Over the past two weeks, how often have you felt down or hopeless, or had little interest in things you usually enjoy?",
+   help:"",
+   opts:[
+    {l:"Not at all", p:3, ch:27, t:"Protect what's working; exercise, sleep, real connection and purpose all protect the brain."},
+    {l:"Several days", p:2, ch:27, t:"Chronic stress and loneliness harm the brain, while prayer, meditation on Scripture and real connection help; two focused work blocks a day with your phone in another room help too."},
+    {l:"More than half the days", p:0, ch:27, flag:"mood", t:"Please talk to your doctor; depression and anxiety are common, treatable and affect thinking as well as mood, and counseling, medicine or both help most people."},
+    {l:"Nearly every day", p:0, ch:27, flag:"mood", t:"Please talk to your doctor soon; depression and anxiety are common and treatable, and counseling, medicine or both help most people."}
+   ]},
+  {area:"life", q:"Do you have at least one person you could call at 2 a.m. in a crisis, and have you seen a friend in person in the past two weeks?",
+   help:"",
+   opts:[
+    {l:"Yes to both", p:3, ch:29, t:"Keep investing with 15 minutes of screen-free conversation each day with your spouse or closest person, and family meals at the table."},
+    {l:"I have that person, but I haven't seen friends lately", p:2, ch:29, t:"Invite one friend for coffee, a walk or a workout in the next two weeks."},
+    {l:"I'm not sure I have that person", p:1, ch:29, t:"Invite one friend for coffee, a walk or a workout in the next two weeks, and visit a church small group or similar community this month."},
+    {l:"No to both", p:0, ch:29, t:"Lacking connection carries real health risk, so start this month: visit a church small group or similar community, and invite one person for coffee or a walk."}
+   ]},
+  {area:"life", q:"How often do you gather with your church or a community group?",
+   help:"",
+   opts:[
+    {l:"Most weeks", p:3, ch:29, t:"Weekly community gives support, accountability and purpose; add serving someone outside your household each month."},
+    {l:"Once or twice a month", p:2, ch:29, t:"Aim for most weeks; friendship and church community provide support, accountability and purpose."},
+    {l:"A few times a year", p:1, ch:29, t:"Friendship and church community provide support, accountability and purpose, especially for single, divorced and widowed adults; visit a small group this month."},
+    {l:"Almost never", p:0, ch:29, t:"If you're not part of a church small group or similar community, visit one this month; that support matters most for single, divorced and widowed adults."}
+   ]},
+  {area:"life", q:"If an unexpected $1,000 expense showed up tomorrow, how would you handle it?",
+   help:"",
+   opts:[
+    {l:"From savings. I have three to six months of expenses set aside", p:3, ch:30, t:"Keep lines for giving, saving and health in a written monthly budget, and hold on to contentment, which protects both finances and peace of mind."},
+    {l:"From a starter emergency fund", p:2, ch:30, t:"Keep building toward three to six months of essential expenses with an automatic transfer on payday."},
+    {l:"I'd put it on a credit card", p:1, ch:30, t:"Open a separate savings account for emergencies with an automatic transfer, even if small, and stop adding high-interest debt."},
+    {l:"I couldn't cover it right now", p:0, ch:30, t:"Write a budget for next month that gives every dollar a job, and save a starter fund of $1,000 to $2,000 or one month of essential expenses as quickly as you can."}
+   ]}
+];
+
+const N = QUESTIONS.length;
+const answers = new Array(N).fill(null);
+let idx = 0;
+
+const $ = s => document.querySelector(s);
+const screens = ["intro","quiz","results"];
+function show(name){
+  screens.forEach(s => $("#screen-"+s).classList.toggle("active", s===name));
+  window.scrollTo(0,0);
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function renderQ(focusHeading){
+  const Q = QUESTIONS[idx];
+  const area = AREAS.find(a=>a.id===Q.area);
+  $("#count").textContent = "Question " + (idx+1) + " of " + N;
+  const pct = (idx / N) * 100;
+  $("#progressFill").style.width = pct + "%";
+  $("#progress").setAttribute("aria-valuenow", idx);
+  $("#backBtn").disabled = false;
+  const sel = answers[idx];
+  $("#qMount").innerHTML =
+    '<div class="q-wrap">' +
+      '<div class="eyebrow q-area">' + esc(area.name) + '</div>' +
+      '<h2 class="q-text" id="qText" tabindex="-1">' + esc(Q.q) + '</h2>' +
+      (Q.help ? '<p class="q-help">' + esc(Q.help) + '</p>' : '') +
+      '<div class="options" role="radiogroup" aria-labelledby="qText">' +
+        Q.opts.map((o,i)=>
+          '<button type="button" class="option" role="radio" data-i="'+i+'" aria-checked="'+(sel===i)+'" tabindex="'+((sel===null? i===0 : sel===i)?0:-1)+'">' +
+            '<span class="key" aria-hidden="true">'+(i+1)+'</span><span class="label">'+esc(o.l)+'</span>' +
+          '</button>').join('') +
+      '</div>' +
+      '<p class="kbd-hint">Tip: press 1 to ' + Q.opts.length + ' to answer, or use the arrow keys and Enter.</p>' +
+    '</div>';
+  const opts = [...document.querySelectorAll(".option")];
+  opts.forEach(b=>{
+    b.addEventListener("click", ()=>choose(+b.dataset.i));
+    b.addEventListener("keydown", e=>{
+      const i=+b.dataset.i;
+      if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();opts[(i+1)%opts.length].focus();}
+      if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();opts[(i-1+opts.length)%opts.length].focus();}
+    });
+  });
+  if(focusHeading) $("#qText").focus({preventScroll:true});
+}
+
+let locked = false;
+function choose(i){
+  if(locked) return;
+  locked = true;
+  answers[idx] = i;
+  document.querySelectorAll(".option").forEach(b=>b.setAttribute("aria-checked", (+b.dataset.i===i)));
+  $("#progressFill").style.width = ((idx+1)/N*100) + "%";
+  setTimeout(()=>{
+    const wrap = document.querySelector(".q-wrap");
+    if(wrap) wrap.classList.add("out");
+    setTimeout(()=>{
+      locked = false;
+      if(idx < N-1){ idx++; renderQ(true); }
+      else { goTeaser(); }
+    }, 200);
+  }, 260);
+}
+
+function goBack(){
+  if(locked) return;
+  if(idx===0){ show("intro"); $("#startBtn").focus(); return; }
+  idx--; renderQ(true);
+}
+
+document.addEventListener("keydown", e=>{
+  if(!$("#screen-quiz").classList.contains("active")) return;
+  if(e.target && e.target.tagName==="INPUT") return;
+  const n = parseInt(e.key,10);
+  if(n>=1 && n<=QUESTIONS[idx].opts.length){ e.preventDefault(); choose(n-1); }
+  if(e.key==="Backspace"){ e.preventDefault(); goBack(); }
+});
+
+$("#startBtn").addEventListener("click", ()=>{ idx=0; show("quiz"); renderQ(true); });
+$("#backBtn").addEventListener("click", goBack);
+$("#homeLink").addEventListener("click", e=>{ e.preventDefault(); answers.fill(null); idx=0; show("intro"); });
+
+/* Scoring */
+function compute(){
+  const areaScores = AREAS.map(a=>{
+    const items = QUESTIONS.map((q,i)=>({q,i})).filter(x=>x.q.area===a.id);
+    let got=0, max=0;
+    const picked = items.map(x=>{
+      const o = x.q.opts[answers[x.i]];
+      got += o.p; max += 3;
+      return {o, order:x.i};
+    });
+    const score = Math.round(got/max*100);
+    return {a, score, picked};
+  });
+  const overall = Math.round(areaScores.reduce((s,x)=>s+x.score,0)/areaScores.length);
+  const ranked = [...areaScores].sort((x,y)=>x.score-y.score || AREAS.indexOf(x.a)-AREAS.indexOf(y.a));
+  const weakest = ranked.slice(0,2).map(x=>x.a.id);
+  const flags = new Set();
+  QUESTIONS.forEach((q,i)=>{ const o=q.opts[answers[i]]; if(o && o.flag) flags.add(o.flag); });
+  return {areaScores, overall, weakest, flags};
+}
+
+function guidanceFor(as){
+  /* Weakest answer first (safety flags ahead of everything); add a second tip only when it
+     comes from the same chapter, so the closing chapter reference stays accurate. */
+  const gaps = as.picked.filter(x=>x.o.p<3).sort((x,y)=>(y.o.flag?1:0)-(x.o.flag?1:0) || x.o.p-y.o.p || x.order-y.order);
+  let sentences, ch;
+  if(gaps.length===0){
+    sentences = [as.a.strong];
+    ch = as.a.strongCh;
+  } else {
+    ch = gaps[0].o.ch;
+    sentences = [gaps[0].o.t];
+    const second = gaps.slice(1).find(x=>x.o.ch===ch);
+    if(second) sentences.push(second.o.t);
+  }
+  const text = sentences.map(s=>{ s=s.trim(); s=s.charAt(0).toUpperCase()+s.slice(1); return /[.!?]$/.test(s)?s:s+"."; }).join(" ");
+  return {text, ch};
+}
+
+function band(score){
+  if(score>=85) return ["A strong foundation","You're doing most of what the book asks. The work now is keeping it going and tightening the one or two areas that lag."];
+  if(score>=65) return ["Solid, with clear next steps","The foundation is there. Pick the two areas below and turn them into specific habits with days and times for the next 90 days."];
+  if(score>=45) return ["Room to build","You have real strengths to build on and a few gaps that are pulling the rest down. Start with the two areas below and leave the rest for now."];
+  return ["A clear place to start","This isn't a grade on you as a person. It's a starting line. Choose just the two areas below, keep the steps small, and measure again in 90 days."];
+}
+
+let unlocked = false;
+
+function areaCard(as, isStart){
+  const g = guidanceFor(as);
+  const quote = QUOTES[g.ch];
+  return '<article class="area'+(isStart?' start':'')+'">' +
+    (isStart ? '<span class="tag">Where to start</span>' : '') +
+    '<div class="area-top"><div><h3>'+esc(as.a.name)+'</h3><div class="chap">'+esc(as.a.chapters)+'</div></div>' +
+    '<div class="score" aria-label="Score '+as.score+' out of 100">'+as.score+'<small> /100</small></div></div>' +
+    '<div class="mini" style="color:'+(isStart?'var(--amber)':'var(--teal)')+'"><div style="width:'+as.score+'%"></div></div>' +
+    '<p class="guide">'+esc(g.text)+' <span class="ch">Chapter '+g.ch+' covers this in full.</span></p>' +
+    (quote ? '<blockquote>"'+esc(quote)+'"<cite>The Coressence Lifestyle, Chapter '+g.ch+'</cite></blockquote>' : '') +
+  '</article>';
+}
+
+function flagBox(R){
+  if(!R.flags.size) return '';
+  const parts = [];
+  if(R.flags.has("mood")) parts.push('<p><strong>Your mood answer.</strong> Feeling down or uninterested on more than half the days for two weeks is a reason to talk with your doctor, and your pastor too if you have one. If you are having thoughts of harming yourself, call or text 988 or call 911 now. Help is free, confidential and available every hour of every day.</p>');
+  if(R.flags.has("bp")) parts.push('<p><strong>Your blood pressure.</strong> Take your home log to your doctor. If you ever see a reading of 180/120 or higher with chest pain, shortness of breath, weakness, vision change or confusion, call 911.</p>');
+  if(R.flags.has("apnea")) parts.push('<p><strong>Your sleep.</strong> Loud snoring, pauses in breathing or daytime sleepiness need medical evaluation. Ask your doctor about a sleep study, whatever your weight.</p>');
+  return '<div class="flag" role="note"><strong>Before anything else</strong><p>In the book\'s planning order, urgent medical issues come first, then foundations, then everything else.</p>'+parts.join('')+'</div>';
+}
+
+function headHtml(R){
+  const C = 2*Math.PI*88;
+  return '<div class="res-head">' +
+      '<div class="ring" role="img" aria-label="Overall score '+R.overall+' out of 100">' +
+        '<svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">' +
+          '<circle cx="100" cy="100" r="88" fill="none" stroke="rgba(244,239,228,.1)" stroke-width="8"/>' +
+          '<circle id="ringArc" cx="100" cy="100" r="88" fill="none" stroke="#2ec4b6" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'" style="transition:stroke-dashoffset 1.2s cubic-bezier(.22,.7,.2,1)"/>' +
+        '</svg>' +
+        '<div class="num"><div><b id="ringNum">0</b><small>Overall</small></div></div>' +
+      '</div>' +
+      '<div>' +
+        '<div class="eyebrow">Your Coressence Life Check-Up</div>' +
+        '<h2 id="res-title" tabindex="-1">Your full results are ready.</h2>' +
+        '<p id="res-blurb">Here is your overall score and how each area stacks up. Your step-by-step guidance for each area, your two starting points and your plan are one step away.</p>' +
+        '<div class="bars">' + R.areaScores.map(x=>
+          '<div class="bar'+(R.weakest.includes(x.a.id)?' weak':'')+'"><span class="t">'+esc(x.a.name)+'</span><span class="v">'+x.score+'</span><div class="track"><div class="fill" data-w="'+x.score+'"></div></div></div>'
+        ).join('') + '</div>' +
+      '</div>' +
+    '</div>';
+}
+
+function animateHead(R){
+  const C = 2*Math.PI*88;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    $("#ringArc").style.strokeDashoffset = C*(1-R.overall/100);
+    document.querySelectorAll(".bar .fill").forEach(f=>f.style.width=f.dataset.w+"%");
+    const el = $("#ringNum"); const target = R.overall; const t0 = performance.now();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(reduce){ el.textContent = target; return; }
+    (function tick(t){ const k=Math.min(1,(t-t0)/1100); el.textContent=Math.round(target*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(tick); })(t0);
+  }));
+}
+
+const LOCK_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2ec4b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+
+function skeletonCard(name, isStart){
+  return '<div class="area'+(isStart?' start':'')+'">' +
+    (isStart ? '<span class="tag">Where to start</span>' : '') +
+    '<div class="area-top"><div><h3>'+esc(name)+'</h3></div><div class="score">00</div></div>' +
+    '<div class="sk" style="width:96%"></div><div class="sk" style="width:88%"></div><div class="sk" style="width:92%"></div><div class="sk" style="width:60%"></div>' +
+  '</div>';
+}
+
+/* Teaser: score ring, area bars, safety box (never gated), then the email ask; detail stays locked. */
+function goTeaser(){
+  unlocked = false;
+  const R = compute();
+  show("results");
+  $("#resultsHead").innerHTML = headHtml(R) + flagBox(R);
+  const start = R.weakest.map(id=>AREAS.find(a=>a.id===id).name);
+  const rest = AREAS.filter(a=>!R.weakest.includes(a.id)).map(a=>a.name);
+  $("#resultsBody").innerHTML =
+    '<form class="gate" id="emailForm" novalidate aria-labelledby="gate-title">' +
+      '<div class="eyebrow">Unlock your full results</div>' +
+      '<h3 id="gate-title">Where should I send your full results and your 7-day starter plan?</h3>' +
+      '<p class="sub">You\'ll see everything on this page right away: specific guidance for all six areas, your two starting points and your next steps.</p>' +
+      '<div class="fields">' +
+        '<div><label for="fname">First name</label><input id="fname" name="firstName" type="text" autocomplete="given-name" required placeholder="First name"></div>' +
+        '<div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com"></div>' +
+      '</div>' +
+      '<p class="err" id="emailErr" role="alert"></p>' +
+      '<button class="btn btn-primary" type="submit">Show my full results <span class="arrow" aria-hidden="true">&rarr;</span></button>' +
+      '<p class="privacy">No spam. Unsubscribe anytime.</p>' +
+    '</form>' +
+    '<div class="locked" aria-hidden="true" inert>' +
+      '<div class="lock-badge">'+LOCK_SVG+' Unlocks with your email</div>' +
+      '<div class="blurred">' +
+        '<div class="section-title"><h2>Where to start</h2></div>' +
+        '<div class="start-grid">' + start.map(n=>skeletonCard(n,true)).join('') + '</div>' +
+        '<div class="section-title"><h2>Every area</h2></div>' +
+        '<div class="area-grid">' + rest.map(n=>skeletonCard(n,false)).join('') + '</div>' +
+        '<div class="section-title"><h2>Your plan</h2></div>' +
+        '<div class="area"><div class="sk" style="width:70%"></div><div class="sk" style="width:90%"></div><div class="sk" style="width:80%"></div></div>' +
+      '</div>' +
+    '</div>';
+  animateHead(R);
+  $("#res-title").focus({preventScroll:true});
+  $("#emailForm").addEventListener("submit", onSubmit);
+}
+
+function onSubmit(e){
+  e.preventDefault();
+  const name = $("#fname").value.trim();
+  const v = $("#email").value.trim();
+  const err = $("#emailErr");
+  $("#fname").removeAttribute("aria-invalid"); $("#email").removeAttribute("aria-invalid");
+  err.textContent = "";
+  if(!name){ err.textContent = "Please add your first name."; $("#fname").setAttribute("aria-invalid","true"); $("#fname").focus(); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ err.textContent = "Please enter a valid email address, like name@example.com."; $("#email").setAttribute("aria-invalid","true"); $("#email").focus(); return; }
+  const R = compute();
+  if(FORM_ENDPOINT){
+    const ws = R.weakest.map(id=>AREAS.find(a=>a.id===id).name);
+    const payload = { is_final: true, responses: {
+      node_466df6a4: name,
+      node_741d3c47: v,
+      node_01f0e2ea: "Coressence Life Check-Up",
+      node_ada7723d: R.overall,
+      node_806db5f6: ws[0] || "",
+      node_1cb0dbb3: ws[1] || "",
+      node_037e0c3e: R.areaScores.map(x=>x.a.name+": "+x.score).join("\n")
+    }};
+    try{
+      fetch(FORM_ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload), keepalive:true}).catch(()=>{});
+    }catch(_){}
+  }
+  unlock(R, name);
+}
+
+function unlock(R, name){
+  unlocked = true;
+  const [title, blurb] = band(R.overall);
+  $("#res-title").textContent = title;
+  $("#res-blurb").textContent = (name ? "Thanks, " + name + ". " : "") + blurb;
+  const startAreas = R.weakest.map(id=>R.areaScores.find(x=>x.a.id===id));
+  const others = R.areaScores.filter(x=>!R.weakest.includes(x.a.id));
+  $("#resultsBody").innerHTML = '<div class="unlocked">' +
+    '<div class="section-title" id="startTitle" tabindex="-1"><h2>Where to start</h2><p>Your two lowest areas. Work on these for the next 90 days.</p></div>' +
+    '<div class="start-grid">' + startAreas.map(x=>areaCard(x,true)).join('') + '</div>' +
+    '<div class="section-title"><h2>Every area</h2><p>Scores out of 100, with the next step for each.</p></div>' +
+    '<div class="area-grid">' + others.map(x=>areaCard(x,false)).join('') + '</div>' +
+    offersHtml() +
+    '<div class="retake"><button class="btn btn-ghost" type="button" id="retakeBtn">Take the check-up again</button></div>' +
+  '</div>';
+  $("#retakeBtn").addEventListener("click", ()=>{ answers.fill(null); idx=0; show("intro"); });
+  const t = $("#startTitle");
+  t.focus({preventScroll:true});
+  t.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+}
+
+function offersHtml(){
+  return '<section class="offers" aria-labelledby="offers-title">' +
+      '<div class="offers-head"><div class="eyebrow">Your next step</div><h2 id="offers-title" style="margin-top:10px">Turn your results into a plan</h2>' +
+      '<p>Every recommendation above comes from the book. Here are three ways to go further, depending on how much help you want.</p></div>' +
+      '<div class="offer-book">' +
+        '<div class="cover"><img src="/img/checkup/coressence-lifestyle-cover.jpg" alt="Cover of The Coressence Lifestyle by Robert Clinton, MD" width="800" height="1280"></div>' +
+        '<div>' +
+          '<div class="offer-step">1 &middot; Get the book</div>' +
+          '<h3>The Coressence Lifestyle</h3>' +
+          '<div class="subt">A Physician\'s Plan for Body, Mind, Spirit and the Life Around Them</div>' +
+          '<p style="color:var(--ink-2)">The full plan behind this check-up: 31 chapters on movement, food, sleep, labs and screenings, medications, faith, family and money, plus the lab checklist, workout templates, sleep log and 90-day review worksheet.</p>' +
+          '<div class="price">$9.99<small>ebook</small></div>' +
+          '<a class="btn btn-primary" href="'+esc(BOOK_URL)+'">Get the book <span class="arrow" aria-hidden="true">&rarr;</span></a>' +
+        '</div>' +
+      '</div>' +
+      '<div class="offer-row">' +
+        '<div class="offer">' +
+          '<div class="offer-step">2 &middot; Go deeper</div>' +
+          '<h3>The 4-week guided course</h3>' +
+          '<p>Four weeks of guided work through the Coressence process, from your assessment to a written 90-day plan you can keep.</p>' +
+          '<div class="price">$197</div>' +
+          '<a class="btn btn-ghost" href="'+esc(COURSE_URL)+'">Go deeper: the 4-week guided course <span class="arrow" aria-hidden="true">&rarr;</span></a>' +
+        '</div>' +
+        '<div class="offer">' +
+          '<div class="offer-step">3 &middot; Start free</div>' +
+          '<h3>Free 90-minute webinar</h3>' +
+          '<p>Join me for a live walk through the whole-person model and how to choose your first two or three priorities.</p>' +
+          '<div class="price">Free</div>' +
+          '<a class="btn btn-ghost" href="'+esc(WEBINAR_URL)+'">Free 90-minute webinar <span class="arrow" aria-hidden="true">&rarr;</span></a>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+}
+</script>
+</body>
+</html>
