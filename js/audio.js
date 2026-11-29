@@ -34,15 +34,29 @@ export async function playTrack(t) {
   if (track && track.id === t.id) { togglePlay(); return; }
   track = { ...t, durations: t.parts.map(() => 0) };
   part = 0;
-  // Pre-read part durations for a smooth scrubber across multi-part tracks.
-  track.parts.forEach((u, i) => {
-    if (track.parts.length === 1) return;
-    const a = new Audio(); a.preload = 'metadata'; a.src = u;
-    a.addEventListener('loadedmetadata', () => { if (track && track.parts[i] === u) { track.durations[i] = a.duration; render(); } }, { once: true });
-  });
+  // Learn part durations for a smooth scrubber: the playing part reports its own length, and the
+  // others are probed one at a time with a single reused element (not one Audio per part).
+  if (track.parts.length > 1) probeDurations(track);
   loadPart(0, true);
   showBar(true);
   setMediaSession();
+}
+let probe = null;
+function probeDurations(tr) {
+  probe ||= new Audio(); probe.preload = 'metadata';
+  let i = 0;
+  const next = () => {
+    while (i < tr.parts.length && (tr.durations[i] > 0 || i === part)) i++;
+    if (track !== tr || i >= tr.parts.length) { probe.removeAttribute('src'); return; }
+    const idx = i++, u = tr.parts[idx];
+    const done = () => { probe.onloadedmetadata = probe.onerror = null; if (track === tr && probe.duration > 0 && tr.parts[idx] === u) { tr.durations[idx] = probe.duration; render(); } next(); };
+    probe.onloadedmetadata = done; probe.onerror = done;
+    probe.src = u;
+  };
+  // wait for the first part to start loading so it gets the bandwidth first
+  const start = () => { audio.removeEventListener('loadedmetadata', start); next(); };
+  audio.addEventListener('loadedmetadata', start);
+  setTimeout(() => { audio.removeEventListener('loadedmetadata', start); if (!probe.onloadedmetadata && track === tr && i === 0) next(); }, 4000);
 }
 function loadPart(i, autoplay) {
   part = i;
@@ -104,6 +118,7 @@ audio.addEventListener('ended', () => {
   if (track && part < track.parts.length - 1) loadPart(part + 1, true);
   else { notify(); }
 });
+audio.addEventListener('loadedmetadata', () => { if (track && audio.duration > 0) track.durations[part] = audio.duration; });
 ['play', 'pause', 'loadedmetadata'].forEach(ev => audio.addEventListener(ev, notify));
 audio.addEventListener('timeupdate', renderTime);
 audio.addEventListener('error', () => { if (track) toast('This recording could not be loaded. Please check your connection.'); });

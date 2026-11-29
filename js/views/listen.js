@@ -89,7 +89,11 @@ async function topicList(app, key) {
     <p class="purpose">${refs.length} verses, each read aloud. Tap Play all to hear them one after another.</p></header>
     <button class="btn btn-gold" id="playall">${icon('play')}Play all</button>
     <div id="vl" class="list"><div class="spinner"></div></div>`;
-  const items = await Promise.all(refs.map(async r => ({ r, vs: await getPassage(r, t), a: await verseAudio(r, t) })));
+  // load in small batches so a large topic does not fire hundreds of requests at once
+  const items = [];
+  for (let i = 0; i < refs.length; i += 12) {
+    items.push(...await Promise.all(refs.slice(i, i + 12).map(async r => { const [vs, a] = await Promise.all([getPassage(r, t), verseAudio(r, t)]); return { r, vs, a }; })));
+  }
   app.querySelector('#vl').innerHTML = items.map(({ r, vs, a }) => `
     <div class="card" style="margin-top:0"><p class="scripture ${vs.map(v => v.t).join(' ').length > 220 ? 'long' : ''}" style="font-size:calc(21px*var(--fs-scale))">${esc(vs.map(v => v.t).join(' '))}</p>
     <div class="top-row"><span class="ref">${esc(displayRef(r))}</span>${a ? playBtn(`v:${t}:${r}`, 'Play', 'btn-sm') : ''}</div></div>`).join('');

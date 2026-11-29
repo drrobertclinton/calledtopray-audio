@@ -46,20 +46,38 @@ async function loadMyGroups() {
     out.groups = await Promise.all(mine.map(async m => {
       const g = { ...m, id: m.groupId || m.id, memberCount: null, newCount: 0 };
       try {
+        // member doc and group doc are independent: read them together
+        const gDocP = withTimeout(getDoc(doc(f.db, 'groups', g.id)));
+        gDocP.catch(() => {});
         const mineDoc = await withTimeout(getDoc(doc(f.db, 'groups', g.id, 'members', state.user.uid)));
         g.status = mineDoc.exists() ? mineDoc.data().status : 'removed';
         if (g.status === 'removed' || g.status === 'blocked') return g;
-        const gs = await withTimeout(getDoc(doc(f.db, 'groups', g.id)));
+        const gs = await gDocP;
         if (gs.exists()) Object.assign(g, gs.data(), { id: g.id, status: g.status });
         if (mineDoc.exists() && mineDoc.data().role === 'leader') g.role = 'leader';
         if (g.status === 'active' && m.status !== 'active') f.f.updateDoc(doc(f.db, 'users', state.user.uid, 'groups', g.id), { status: 'active' }).catch(() => {});
         if (g.status !== 'active') { g.memberCount = null; return g; }
-        const ms = await withTimeout(getDocs(collection(f.db, 'groups', g.id, 'members')));
-        g.memberCount = ms.docs.filter(d => d.data().status === 'active').length;
-        g.pendingCount = ms.docs.filter(d => d.data().status === 'pending').length;
-        const seen = kv('groupSeen:' + g.id, 0);
-        const ps = await withTimeout(getDocs(query(collection(f.db, 'groups', g.id, 'posts'), where('createdAt', '>', Timestamp.fromMillis(seen || 0)))));
-        g.newCount = ps.docs.filter(d => d.data().authorUid !== state.user.uid).length;
+        const seen = Timestamp.fromMillis(kv('groupSeen:' + g.id, 0) || 0);
+        const cnt = q => withTimeout(f.f.getCountFromServer(q)).then(r => r.data().count);
+        const members = collection(f.db, 'groups', g.id, 'members');
+        const posts = collection(f.db, 'groups', g.id, 'posts');
+        // counts are done on the server, so no member or post documents are downloaded
+        let active, pend, newAll, newMine;
+        try {
+          [active, pend, newAll, newMine] = await Promise.all([
+            cnt(query(members, where('status', '==', 'active'))),
+            cnt(query(members, where('status', '==', 'pending'))),
+            cnt(query(posts, where('createdAt', '>', seen))),
+            cnt(query(posts, where('authorUid', '==', state.user.uid), where('createdAt', '>', seen))),
+          ]);
+        } catch (e) {
+          // counts unavailable (for example the new index is not deployed yet): count the old way
+          const [ms, ps] = await Promise.all([withTimeout(getDocs(members)), withTimeout(getDocs(query(posts, where('createdAt', '>', seen))))]);
+          active = ms.docs.filter(d => d.data().status === 'active').length;
+          pend = ms.docs.filter(d => d.data().status === 'pending').length;
+          newAll = ps.docs.filter(d => d.data().authorUid !== state.user.uid).length; newMine = 0;
+        }
+        g.memberCount = active; g.pendingCount = pend; g.newCount = Math.max(0, newAll - newMine);
       } catch (e) { g.limited = true; }
       return g;
     }));

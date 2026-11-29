@@ -259,7 +259,7 @@ async function pullRemote() {
     }
   } catch (e) { console.info('Profile read not available', e.code || e.message); }
 
-  for (const k of KINDS) {
+  await Promise.all(KINDS.map(async k => {
     try {
       const qs = await withTimeout(getDocs(collection(f.db, 'users', state.user.uid, k)));
       const remote = qs.docs.map(d => fromRemote(k, d.id, d.data()));
@@ -271,7 +271,7 @@ async function pullRemote() {
       state.entries[k] = Array.from(byId.values());
       lsSet(key('e:' + k), state.entries[k]);
     } catch (e) { console.info('Entries read not available for', k, e.code || e.message); }
-  }
+  }));
   emit('entries');
 }
 
