@@ -318,8 +318,10 @@ async function loadGroup(id) {
     if (gs.exists()) { res.g = { id, ...gs.data() }; res.offline = false; if (d) saveDrafts(drafts().filter(x => x.id !== id)); }
     const ms = await withTimeout(getDocs(collection(f.db, 'groups', id, 'members')));
     res.members = ms.docs.map(x => ({ uid: x.id, ...x.data() }));
-    const ps = await withTimeout(getDocs(query(collection(f.db, 'groups', id, 'posts'), orderBy('createdAt', 'desc'), limit(200))));
-    res.posts = ps.docs.map(x => ({ id: x.id, ...x.data(), createdAt: toMs(x.data().createdAt), answeredAt: toMs(x.data().answeredAt) }));
+    const ps = await withTimeout(getDocs(query(collection(f.db, 'groups', id, 'posts'), orderBy('createdAt', 'desc'), limit(POST_PAGE))));
+    res.posts = ps.docs.map(postFromDoc);
+    res.cursor = ps.docs[ps.docs.length - 1] || null;
+    res.hasMore = ps.docs.length === POST_PAGE;
   } catch (e) {
     console.info('Group read limited', e.code || e.message);
     if (!res.g) {
@@ -329,6 +331,11 @@ async function loadGroup(id) {
   }
   return res;
 }
+
+// Posts load 50 at a time. Older pages the person has already loaded are kept while the screen redraws.
+const POST_PAGE = 50;
+const postFromDoc = x => ({ id: x.id, ...x.data(), createdAt: toMs(x.data().createdAt), answeredAt: toMs(x.data().answeredAt) });
+const olderPosts = {}; // groupId -> { posts, cursor, hasMore }
 
 async function groupView(app, id, tab) {
   app.innerHTML = `<header class="view-head"><a class="link-btn" href="#/groups">${icon('chevL')} Groups</a><div class="spinner"></div></header>`;
@@ -347,7 +354,10 @@ async function groupView(app, id, tab) {
   }
   const canInvite = !pending && g.code && (isLeader || g.allowInvites !== false);
   const localPosts = kv('groupPosts:' + id, []);
-  const posts = [...localPosts.map(p => ({ ...p, isDraft: true })), ...data.posts];
+  const older = olderPosts[id] || (olderPosts[id] = { posts: [], cursor: null, hasMore: null });
+  if (older.hasMore === null && !data.offline) { older.cursor = data.cursor || null; older.hasMore = !!data.hasMore; }
+  const firstIds = new Set(data.posts.map(p => p.id));
+  const posts = [...localPosts.map(p => ({ ...p, isDraft: true })), ...data.posts, ...older.posts.filter(p => !firstIds.has(p.id))];
   kvSet('groupSeen:' + id, Date.now());
   const TABS = [['requests', 'Requests'], ['praises', 'Praises & Answers'], ['members', 'Members'], ['schedule', 'Schedule']];
   app.innerHTML = `
@@ -370,8 +380,25 @@ async function groupView(app, id, tab) {
   const rerender = () => groupView(app, id, tab);
   const hidden = new Set(kv('hiddenPosts', []));
   const shown = posts.filter(p => !hidden.has(p.id));
-  if (tab === 'requests') requestsTab(body, g, shown.filter(p => p.kind !== 'praise'), posts, { me, isLeader, pending, offline: data.offline, rerender });
-  else if (tab === 'praises') praisesTab(body, g, shown.filter(p => p.kind === 'praise'), posts, { me, isLeader, pending, offline: data.offline, rerender });
+  const withMore = () => {
+    if (!older.hasMore || data.offline) return;
+    const b = document.createElement('button');
+    b.className = 'btn btn-ghost btn-block'; b.id = 'more-posts'; b.style.marginTop = '14px'; b.textContent = 'Load more';
+    b.onclick = async () => {
+      b.disabled = true;
+      try {
+        const f = await fs(); const { collection, getDocs, query, orderBy, limit, startAfter } = f.f;
+        const ps = await withTimeout(getDocs(query(collection(f.db, 'groups', id, 'posts'), orderBy('createdAt', 'desc'), startAfter(older.cursor), limit(POST_PAGE))));
+        older.posts.push(...ps.docs.map(postFromDoc));
+        older.cursor = ps.docs[ps.docs.length - 1] || older.cursor;
+        older.hasMore = ps.docs.length === POST_PAGE;
+        rerender();
+      } catch { b.disabled = false; toast('We could not load more right now. Please try again.'); }
+    };
+    body.appendChild(b);
+  };
+  if (tab === 'requests') { requestsTab(body, g, shown.filter(p => p.kind !== 'praise'), posts, { me, isLeader, pending, offline: data.offline, rerender }); withMore(); }
+  else if (tab === 'praises') { praisesTab(body, g, shown.filter(p => p.kind === 'praise'), posts, { me, isLeader, pending, offline: data.offline, rerender }); withMore(); }
   else if (tab === 'members') membersTab(body, g, members, { me, isLeader, rerender });
   else scheduleTab(body, g, { isLeader, offline: data.offline, rerender });
 }
