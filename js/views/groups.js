@@ -28,6 +28,8 @@ const denied = e => /permission|PERMISSION_DENIED|insufficient|unauthenticated|t
 
 const drafts = () => kv('groupDrafts', []);
 const saveDrafts = d => kvSet('groupDrafts', d);
+// Groups made on this device that are not online yet (used by the Kids version family list).
+export const localGroups = () => drafts().map(d => ({ ...d, isDraft: true, status: 'active' }));
 
 export async function renderGroups(app, parts) {
   const [sub, id, tab] = parts;
@@ -35,7 +37,7 @@ export async function renderGroups(app, parts) {
   return groupsHome(app);
 }
 
-async function loadMyGroups() {
+export async function loadMyGroups() {
   const out = { groups: [], deniedFlag: false };
   if (!state.user) return out;
   const f = await fs(); if (!f) { out.deniedFlag = true; return out; }
@@ -292,7 +294,7 @@ function openJoin(pre = '') {
 }
 
 // ---------------- inside a group ----------------
-async function loadGroup(id) {
+export async function loadGroup(id) {
   const d = drafts().find(x => x.id === id);
   const res = { g: d ? { ...d, isDraft: true } : null, members: d ? [{ uid: state.user?.uid || 'me', name: state.profile.name || 'You', role: 'leader', status: 'active' }] : [], posts: [], offline: !!d };
   if (!state.user) return res;
@@ -403,7 +405,7 @@ async function groupView(app, id, tab) {
   else scheduleTab(body, g, { isLeader, offline: data.offline, rerender });
 }
 
-async function addPost(g, post, offline) {
+export async function addPost(g, post, offline) {
   const f = state.user && !offline ? await fs() : null;
   if (f) {
     try {

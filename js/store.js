@@ -46,7 +46,7 @@ const key = k => `ctp:${ns()}:${k}`;
 
 const DEFAULT_PROFILE = {
   name: '', callings: [], family: [], carrying: [], translation: 'BSB',
-  reminderTime: '07:30', textSize: 1, onboarded: false,
+  reminderTime: '07:30', textSize: 1, onboarded: false, kidsMode: false, kidName: '',
   streakCurrent: 0, streakBest: 0, lastActive: null,
 };
 

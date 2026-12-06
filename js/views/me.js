@@ -6,6 +6,7 @@ import { wireDictation, stopListening } from '../speech.js';
 import { callingsEditor } from './onboarding.js';
 import { setupPasscode } from './pray.js';
 import { isInstalled, openInstallHelp } from '../install.js';
+import { kidsSettingsCard, wireKidsSettings } from './kids.js';
 
 export async function renderMe(app) {
   const p = state.profile;
@@ -26,6 +27,8 @@ export async function renderMe(app) {
         <p class="hint">Create a free account to keep your prayers safe if you change phones, and to pray with a group.</p>
         <div class="btn-row"><button class="btn btn-gold" id="signup">Create account</button><button class="btn btn-ghost" id="signin">Sign in</button></div>`}
     </section>
+
+    ${kidsSettingsCard()}
 
     <section class="card">
       <div class="card-label">${icon('note')}Help us test</div>
@@ -89,6 +92,7 @@ export async function renderMe(app) {
       : `<button class="btn btn-ghost btn-block" id="reset" style="margin-top:22px">Start over on this device</button>`}
   `;
   wireDictation(app);
+  wireKidsSettings(app, () => renderMe(app));
   app.querySelector('#install')?.addEventListener('click', openInstallHelp);
   app.querySelector('#feedback').onclick = () => import('../feedback.js').then(m => m.openFeedback());
   const name = app.querySelector('#name');

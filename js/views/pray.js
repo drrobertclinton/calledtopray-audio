@@ -492,7 +492,7 @@ async function deviceUnlockAvailable() {
   try { return !!(window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch { return false; }
 }
 
-function pinPad(s, { title, sub, onDone, extra = '' }) {
+export function pinPad(s, { title, sub, onDone, extra = '' }) {
   let pin = '';
   s.set(`<div style="text-align:center"><h2 class="sheet-title" style="padding:0 50px">${esc(title)}</h2><p class="lead">${esc(sub)}</p>
     <div class="pin-dots">${[0, 1, 2, 3, 4, 5].map(i => `<i class="${i >= 4 ? 'extra' : ''}"></i>`).join('')}</div>
